@@ -18,7 +18,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.0.0" /> -->
-    <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.0" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Workbench\Workbench.csproj" />
