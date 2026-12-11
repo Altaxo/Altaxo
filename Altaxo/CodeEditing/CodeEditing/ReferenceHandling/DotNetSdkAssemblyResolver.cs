@@ -33,8 +33,8 @@ public class DotNetCoreSdkAssemblyResolver
 
   private readonly List<string> searchPaths;
 
-#if NET10_0
-  private int highestNetSdkVersion = 10;
+#if NET11_0
+  private int highestNetSdkVersion = 11;
 #else
 #error Target framework changed, please increment highestNetSdkVersion
 #endif
