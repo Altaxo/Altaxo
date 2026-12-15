@@ -11,8 +11,8 @@
   </ItemGroup>
  
   <ItemGroup>
-    <None Remove="Serialization\Origin\TestFiles\*" />
-    <Content Include="Serialization\Origin\TestFiles\*">
+    <None Remove="Serialization\Origin\TestFiles\**" />
+    <Content Include="Serialization\Origin\TestFiles\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
 
@@ -54,6 +54,53 @@
     <Content Include="Serialization\Omnic\TestFiles\Example1.SPA">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Serialization\Origin\TestFiles\Opj\DateTimeColumns.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\DateTimeColumns.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\DateTimeColumns.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix137x179.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix137x179.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix137x179.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix137x179_Sheet.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix2x3OfDifferentTypes.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix2x3OfDifferentTypes.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix2x3OfDifferentTypes.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix71x28_Sheet.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix71x29.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix71x29.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix71x29_Creation.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\Matrix71x29_Sheet.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheet.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheet.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheet.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheetOneMatrix.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheetOneMatrix.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheetOneMatrix.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheetWithTwoSheets-Sheet1.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheetWithTwoSheets-Sheet2.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheetWithTwoSheets.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\OneWorksheetWithTwoSheets.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\RepresentationOfNaN.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\RepresentationOfNaN.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\RepresentationOfNaN.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\TwoWorksheets-Book1.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\TwoWorksheets-Book2.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\TwoWorksheets.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\TwoWorksheets.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentColumnTypes.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentColumnTypes.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentColumnTypes.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentDiagramAssoc.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentDiagramAssoc.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentDiagramAssoc.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentNumericColumns.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentNumericColumns.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentNumericColumns.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentNumericFormattings.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentNumericFormattings.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksDifferentNumericFormattings.png" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksThreeGroups.opj" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksThreeGroups.opju" />
+    <Content Include="Serialization\Origin\TestFiles\Opj\WksThreeGroups.png" />
   </ItemGroup>
   
   <ItemGroup>

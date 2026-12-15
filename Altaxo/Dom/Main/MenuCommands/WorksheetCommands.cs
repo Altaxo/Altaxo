@@ -42,6 +42,7 @@ using Altaxo.Serialization.HDF5.Nexus;
 using Altaxo.Serialization.Jcamp;
 using Altaxo.Serialization.Omnic;
 using Altaxo.Serialization.Origin;
+using Altaxo.Serialization.Origin.Opju;
 using Altaxo.Serialization.PrincetonInstruments;
 using Altaxo.Serialization.WITec;
 
@@ -233,6 +234,37 @@ namespace Altaxo.Worksheet.Commands
   /// </summary>
   public class ImportOrigin : ImportDataFileCommandBase<OriginImporter>
   {
+  }
+
+  /// <summary>
+  /// Imports Origin .OPJU files.
+  /// </summary>
+  public class ImportOriginOpju : SimpleCommand
+  {
+    /// <inheritdoc/>
+    public override bool CanExecute(object? parameter)
+    {
+      return true;
+    }
+
+    /// <inheritdoc/>
+    public override void Execute(object? parameter)
+    {
+      if (!(parameter is IViewContent activeViewContent))
+        activeViewContent = Current.Workbench.ActiveViewContent;
+
+      var fileImporter = new OriginOpjuImporter();
+      var openFileOptions = DataFileImporterBase.ShowOpenFileDialog(fileImporter);
+
+      foreach (var fileName in openFileOptions?.FileNames ?? Array.Empty<string>())
+      {
+        var importOptions = new OriginOpjuImportOptions();
+        if (false == Current.Gui.ShowDialog(ref importOptions, $"Import options for {fileName}", false))
+          continue;
+
+        fileImporter.Import(fileName, importOptions);
+      }
+    }
   }
 
   /// <summary>

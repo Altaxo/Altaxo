@@ -152,9 +152,9 @@ namespace Altaxo.Serialization
     /// <summary>
     /// Shows a file import dialog for the specific importer provided as parameter, and imports the files to the table if the user clicked on "OK".
     /// </summary>
-    /// <param name="importer">The data file importer.</param>
+    /// <param name="importer">The file importer.</param>
     /// <returns>The open file options. If the user has cancelled this dialog, the return value is null.</returns>
-    public static OpenFileOptions? ShowOpenFileDialog(IDataFileImporter importer)
+    public static OpenFileOptions? ShowOpenFileDialog(IFileImporter importer)
     {
       var fileOptions = new Altaxo.Gui.OpenFileOptions();
       var filter = FileIOHelper.GetFilterDescriptionForExtensions(importer.GetFileExtensions());

@@ -1,0 +1,12 @@
+Content of the Origin file
+
+The content consist of one worksheet book 'Book1' and no matrix books. Inside of 'Book1' is a single sheet with two columns 'A' and 'B'. Both columns have the ValueType 'TextNumeric' and their data spans the rows 0 to 3.
+
+| Row | A | B |
+|  -  | - | - |
+| 0   | 1 | 4 |
+| 1   | 2 | 5 |
+| 2   | 3 | 6 |
+
+The column 'A' has the long name 'Leitfähigkeit' and the unit 'S', no comment is set.
+The column 'B' has the long name 'Temperatur' and the unit '°C', no comment is set.

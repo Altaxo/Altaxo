@@ -9,25 +9,25 @@
 
  ***************************************************************************/
 
- /***************************************************************************
- *                                                                         *
- *  This program is free software; you can redistribute it and/or modify   *
- *  it under the terms of the GNU General Public License as published by   *
- *  the Free Software Foundation; either version 2 of the License, or      *
- *  (at your option) any later version.                                    *
- *                                                                         *
- *  This program is distributed in the hope that it will be useful,        *
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of         *
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the          *
- *  GNU General Public License for more details.                           *
- *                                                                         *
- *   You should have received a copy of the GNU General Public License     *
- *   along with this program; if not, write to the Free Software           *
- *   Foundation, Inc., 51 Franklin Street, Fifth Floor,                    *
- *   Boston, MA  02110-1301  USA                                           *
- *                                                                         *
- ***************************************************************************/
- 
+/***************************************************************************
+*                                                                         *
+*  This program is free software; you can redistribute it and/or modify   *
+*  it under the terms of the GNU General Public License as published by   *
+*  the Free Software Foundation; either version 2 of the License, or      *
+*  (at your option) any later version.                                    *
+*                                                                         *
+*  This program is distributed in the hope that it will be useful,        *
+*  but WITHOUT ANY WARRANTY; without even the implied warranty of         *
+*  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the          *
+*  GNU General Public License for more details.                           *
+*                                                                         *
+*   You should have received a copy of the GNU General Public License     *
+*   along with this program; if not, write to the Free Software           *
+*   Foundation, Inc., 51 Franklin Street, Fifth Floor,                    *
+*   Boston, MA  02110-1301  USA                                           *
+*                                                                         *
+***************************************************************************/
+
 
 global using ColorMapVector = System.Collections.Generic.List<(double, Altaxo.Serialization.Origin.ColorMapLevel)>;
 using System;
@@ -118,7 +118,12 @@ namespace Altaxo.Serialization.Origin
     TextNumeric = 9,
 
     /// <summary>Categorical values.</summary>
-    Categorical = 10
+    Categorical = 10,
+
+    /// <summary>Binary values.</summary>
+    Binary = 100,
+    /// <summary>Color values.</summary>
+    Color = 101,
   };
 
 
@@ -149,6 +154,7 @@ namespace Altaxo.Serialization.Origin
     // Time Format:
     // hh:mm | hh | hh:mm:ss | hh:mm:ss.zz | hh ap | hh:mm ap | mm:ss
     // mm:ss.zz | hhmm | hhmmss | hh:mm:ss.zzz
+    // ddd | ddd:hh | ddd:hh:mm | ddd:hh:mm:ss | ddd:hh:mm:ss.zz | ddd:hh:mm:ss.zzzzzz | custom1
 
     /// <summary>Time format <c>hh:mm</c>.</summary>
     Time_HH_MM = 0x0200,
@@ -182,6 +188,27 @@ namespace Altaxo.Serialization.Origin
 
     /// <summary>Time format <c>hh:mm:ss.zzz</c>.</summary>
     Time_HH_MM_SS_ZZZ = 0x020A,
+
+    /// <summary>Time format <c>ddd</c>.</summary>
+    Time_DDD = 0x020B,
+
+    /// <summary>Time format <c>ddd:hh</c>.</summary>
+    Time_DDD_HH = 0x020C,
+
+    /// <summary>Time format <c>ddd:hh:mm</c>.</summary>
+    Time_DDD_HH_MM = 0x020D,
+
+    /// <summary>Time format <c>ddd:hh:mm:ss</c>.</summary>
+    Time_DDD_HH_MM_SS = 0x020E,
+
+    /// <summary>Time format <c>ddd:hh:mm:ss.zz</c>.</summary>
+    Time_DDD_HH_MM_SS_ZZ = 0x020F,
+
+    /// <summary>Time format <c>ddd:hh:mm:ss.zzzzzz</c>.</summary>
+    Time_DDD_HH_MM_SS_ZZZZZZ = 0x0210,
+
+    /// <summary>First user defined time format.</summary>
+    Time_Custom1 = 0x0211,
 
 
     // Date Format:
@@ -674,6 +701,16 @@ namespace Altaxo.Serialization.Origin
     /// <summary>Label associated with the window.</summary>
     public string Label;
 
+    /// <summary>
+    /// The long name associated with the window (can contain special chars).
+    /// </summary>
+    public string LongName;
+
+    /// <summary>
+    /// The comment associated with the window.
+    /// </summary>
+    public string Comment;
+
     /// <summary>Identifier for the object in the original file/project.</summary>
     public int ObjectID;
 
@@ -730,8 +767,11 @@ namespace Altaxo.Serialization.Origin
   /// </summary>
   public struct Variant
   {
+    /// <summary>The discriminator for the value stored in this variant.</summary>
     private VType _type = VType.V_DOUBLE;
+    /// <summary>The stored numeric value.</summary>
     private double _double;
+    /// <summary>The stored text value, when the variant contains text.</summary>
     private string? _string;
 
     /// <summary>
@@ -748,6 +788,21 @@ namespace Altaxo.Serialization.Origin
       /// <summary>A <see cref="string"/> value is stored.</summary>
       V_STRING
     };
+
+    /// <summary>Returns a readable representation of the stored value and its type.</summary>
+    /// <returns>A string describing this variant.</returns>
+    public override string ToString()
+    {
+      switch (_type)
+      {
+        case VType.V_DOUBLE:
+          return $"Double: {_double.ToString()}";
+        case VType.V_STRING:
+          return $"String: \"{_string ?? string.Empty}\"";
+        default:
+          return $"Type: {_type}";
+      }
+    }
 
     /// <summary>Returns the currently stored variant type.</summary>
     /// <returns>The currently stored variant type.</returns>
@@ -813,6 +868,9 @@ namespace Altaxo.Serialization.Origin
     public readonly bool IsDouble => _type == VType.V_DOUBLE;
     /// <summary>True when the variant contains a double or has no string value.</summary>
     public readonly bool IsDoubleOrNaN => _type == VType.V_DOUBLE || string.IsNullOrEmpty(_string);
+
+    /// <summary>Indicates whether the variant is considered empty by its empty type, text, or numeric storage.</summary>
+    public readonly bool IsCellEmpty => _type == VType.V_Empty || string.IsNullOrEmpty(_string) || double.IsNaN(_double);
 
     /// <summary>Return the contained value as double or NaN when empty.</summary>
     /// <returns>The double value or NaN.</returns>
@@ -1002,13 +1060,17 @@ namespace Altaxo.Serialization.Origin
     public string LongName { get; set; } = string.Empty;
 
     /// <summary>Gets or sets the units of the column.</summary>
-    public string Units { get; set; } = string.Empty;
+    public string Unit { get; set; } = string.Empty;
 
     /// <summary>Gets or sets the comments of the column.</summary>
-    public string Comments { get; set; } = string.Empty;
+    public string Comment { get; set; } = string.Empty;
 
-    /// <summary>Display width for the column.</summary>
-    public int Width;
+    /// <summary>Display width for the column (multiplied by 10).</summary>
+    public int Widthx10;
+
+
+    /// <summary>Real display width for the column.</summary>
+    public double Width => Widthx10 / 10.0;
 
     /// <summary>Index of the column within its sheet or dataset.</summary>
     public int Index;
@@ -1048,7 +1110,7 @@ namespace Altaxo.Serialization.Origin
       SignificantDigits = 6;
       DecimalPlaces = 6;
       NumericDisplayType = NumericDisplayType.DefaultDecimalDigits;
-      Width = 8;
+      Widthx10 = 8;
       Index = index;
       ColIndex = 0;
       Sheet = 0;
@@ -2850,6 +2912,7 @@ namespace Altaxo.Serialization.Origin
 
     /// <summary>True when this node is active.</summary>
     public bool IsActive;
+    /// <summary>Lazily allocated storage for the node's child nodes.</summary>
     private List<ProjectNode>? _children = null;
 
     /// <summary>The object associated with this project node.</summary>

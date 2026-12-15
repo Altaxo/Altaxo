@@ -31,12 +31,12 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace Altaxo.Serialization.Origin
+namespace Altaxo.Serialization.Origin.Opj
 {
   /// <summary>
   /// Parser for Origin .OPJ files (.OPJU files can not be read).
   /// </summary>
-  public class OriginAnyParser
+  public class OriginOpjParser
   {
     /// <summary>
     /// Gets the datasets.
@@ -87,12 +87,14 @@ namespace Altaxo.Serialization.Origin
     /// </summary>
     public int WindowsCount { get; set; }
 
+    /// <summary>Stores the numeric version value read from the project header.</summary>
     private int _fileVersion;
     /// <summary>
     /// Gets the file version.
     /// </summary>
     public int FileVersion => _fileVersion;
 
+    /// <summary>Stores the Origin build number read from the project header.</summary>
     private int _buildVersion;
     /// <summary>
     /// Gets the build version.
@@ -105,20 +107,34 @@ namespace Altaxo.Serialization.Origin
     public double Version => FileVersion / 100.0;
 
     // Process data
+    /// <summary>The input project stream being parsed.</summary>
     private Stream _file;
+    /// <summary>The optional writer used for parser diagnostics.</summary>
     private StreamWriter _logfile;
+    /// <summary>The text encoding used to decode project strings.</summary>
     private System.Text.Encoding _encoding;
 
+    /// <summary>The total length of the input project stream.</summary>
     private long _d_file_size;
+    /// <summary>The current position in the input project stream.</summary>
     private long _curpos;
+    /// <summary>The index used while counting project data sets and windows.</summary>
     private int _objectIndex;
+    /// <summary>The parser error code exposed through <see cref="ParseError"/>.</summary>
     private int _parseError;
+    /// <summary>The current worksheet index, or -1 when no worksheet is being parsed.</summary>
     private int _ispread;
+    /// <summary>The current matrix index, or -1 when no matrix is being parsed.</summary>
     private int _imatrix;
+    /// <summary>The current Excel workbook index, or -1 when none is being parsed.</summary>
     private int _iexcel;
+    /// <summary>The current graph index, or -1 when no graph is being parsed.</summary>
     private int _igraph;
+    /// <summary>The current layer index within the active window.</summary>
     private int _ilayer;
+    /// <summary>The current axis-parameter index.</summary>
     private int _iaxispar;
+    /// <summary>A reusable 16-byte buffer for reading fixed-width values.</summary>
     private byte[] _buffer16;
 
     /// <summary>
@@ -127,20 +143,20 @@ namespace Altaxo.Serialization.Origin
     public int ParseError => _parseError;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OriginAnyParser"/> class.
+    /// Initializes a new instance of the <see cref="OriginOpjParser"/> class.
     /// </summary>
     /// <param name="originFile">The origin file.</param>
-    public OriginAnyParser(FileStream originFile)
+    public OriginOpjParser(FileStream originFile)
       : this(originFile, null)
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OriginAnyParser"/> class.
+    /// Initializes a new instance of the <see cref="OriginOpjParser"/> class.
     /// </summary>
     /// <param name="originFile">The origin file stream.</param>
     /// <param name="logFile">The log file writer.</param>
-    public OriginAnyParser(Stream originFile, StreamWriter? logFile)
+    public OriginOpjParser(Stream originFile, StreamWriter? logFile)
     {
       this._file = originFile;
       _logfile = logFile;
@@ -1460,7 +1476,7 @@ namespace Altaxo.Serialization.Origin
       while (_file.Position + 12 <= _d_file_size)
       {
         _file.ReadExactly(_buffer16, 0, 12); // cannot use ReadObjectAsString here be there is no '\n' at end
-        // get header size, type and data size
+                                             // get header size, type and data size
         var att_header_size = BitConverter.ToInt32(_buffer16, 0x00);
         var att_type = BitConverter.ToInt32(_buffer16, 0x04);
         var att_size = BitConverter.ToInt32(_buffer16, 0x08);
@@ -1895,7 +1911,7 @@ namespace Altaxo.Serialization.Origin
     /// <param name="window">The window instance to populate.</param>
     /// <param name="wde_header">The raw window header bytes.</param>
     /// <param name="wde_header_size">The size of <paramref name="wde_header"/> in bytes.</param>
-    public void GetWindowProperties(Origin.Window window, byte[] wde_header, int wde_header_size)
+    public void GetWindowProperties(Window window, byte[] wde_header, int wde_header_size)
     {
       window.ObjectID = _objectIndex;
       _objectIndex++;
@@ -2816,7 +2832,7 @@ namespace Altaxo.Serialization.Origin
             width = 8;
           }
 
-          SpreadSheets[_ispread].Columns[col_index].Width = width;
+          SpreadSheets[_ispread].Columns[col_index].Widthx10 = width;
           byte c1 = (byte)cvehd[0x1E];
           byte c2 = (byte)cvehd[0x1F];
           switch (c1)
@@ -2878,8 +2894,8 @@ namespace Altaxo.Serialization.Origin
             var allComments = _encoding.GetString(cvedt, 0, cvedt.Length).TrimEnd('\0');
             var parts = allComments.Split(['\n'], 3, StringSplitOptions.None);
             if (parts.Length > 0) SpreadSheets[_ispread].Columns[col_index].LongName = parts[0].TrimEnd();
-            if (parts.Length > 1) SpreadSheets[_ispread].Columns[col_index].Units = parts[1].TrimEnd();
-            if (parts.Length > 2) SpreadSheets[_ispread].Columns[col_index].Comments = parts[2].TrimEnd();
+            if (parts.Length > 1) SpreadSheets[_ispread].Columns[col_index].Unit = parts[1].TrimEnd();
+            if (parts.Length > 2) SpreadSheets[_ispread].Columns[col_index].Comment = parts[2].TrimEnd();
           }
           // TODO: check that spreadsheet columns are stored in proper order
           // header.Add(spreadSheets[ispread].columns[col_index]);
@@ -2962,7 +2978,7 @@ namespace Altaxo.Serialization.Origin
               width = 8;
             }
 
-            Excels[_iexcel].Sheets[isheet].Columns[col_index].Width = width;
+            Excels[_iexcel].Sheets[isheet].Columns[col_index].Widthx10 = width;
 
             byte c1 = (byte)cvehd[0x1E];
             byte c2 = (byte)cvehd[0x1F];
@@ -3022,8 +3038,8 @@ namespace Altaxo.Serialization.Origin
               var allComments = _encoding.GetString(cvedt, 0, cvedt.Length).TrimEnd('\0');
               var parts = allComments.Split(new char['\n']);
               if (parts.Length > 0) Excels[_iexcel].Sheets[isheet].Columns[col_index].LongName = parts[0].TrimEnd();
-              if (parts.Length > 1) Excels[_iexcel].Sheets[isheet].Columns[col_index].Units = parts[1].TrimEnd();
-              if (parts.Length > 2) Excels[_iexcel].Sheets[isheet].Columns[col_index].Comments = parts[2].TrimEnd();
+              if (parts.Length > 1) Excels[_iexcel].Sheets[isheet].Columns[col_index].Unit = parts[1].TrimEnd();
+              if (parts.Length > 2) Excels[_iexcel].Sheets[isheet].Columns[col_index].Comment = parts[2].TrimEnd();
             }
           }
         }
@@ -4369,13 +4385,13 @@ namespace Altaxo.Serialization.Origin
     /// </summary>
     /// <param name="index">The object identifier.</param>
     /// <returns>A tuple containing the project node type and the matching window object.</returns>
-    public (ProjectNodeType nodeType, Origin.Window? window) FindWindowObjectByIndex(int index)
+    public (ProjectNodeType nodeType, Window? window) FindWindowObjectByIndex(int index)
     {
       for (int i = 0; i < SpreadSheets.Count; i++)
       {
         if (SpreadSheets[i].ObjectID == (int)index)
         {
-          return (ProjectNodeType.SpreadSheet, (Origin.Window)SpreadSheets[i]);
+          return (ProjectNodeType.SpreadSheet, (Window)SpreadSheets[i]);
         }
       }
 
@@ -4383,7 +4399,7 @@ namespace Altaxo.Serialization.Origin
       {
         if (Matrixes[i].ObjectID == (int)index)
         {
-          return (ProjectNodeType.Matrix, (Origin.Window)Matrixes[i]);
+          return (ProjectNodeType.Matrix, (Window)Matrixes[i]);
         }
       }
 
@@ -4391,7 +4407,7 @@ namespace Altaxo.Serialization.Origin
       {
         if (Excels[i].ObjectID == (int)index)
         {
-          return (ProjectNodeType.Excel, (Origin.Window)Excels[i]);
+          return (ProjectNodeType.Excel, (Window)Excels[i]);
         }
       }
 
@@ -4401,11 +4417,11 @@ namespace Altaxo.Serialization.Origin
         {
           if (Graphs[i].Is3D)
           {
-            return (ProjectNodeType.Graph3D, (Origin.Window)Graphs[i]);
+            return (ProjectNodeType.Graph3D, (Window)Graphs[i]);
           }
           else
           {
-            return (ProjectNodeType.Graph, (Origin.Window)Graphs[i]);
+            return (ProjectNodeType.Graph, (Window)Graphs[i]);
           }
         }
       }
@@ -4671,6 +4687,8 @@ namespace Altaxo.Serialization.Origin
       }
     }
 
+    /// <summary>Writes a diagnostic message to the console and optional log when logging is enabled.</summary>
+    /// <param name="message">The message to write.</param>
     [Conditional("GENERATE_CODE_FOR_LOG")]
     private void LogPrint(string message)
     {
@@ -4679,6 +4697,9 @@ namespace Altaxo.Serialization.Origin
         _logfile.Write(message);
     }
 
+    /// <summary>Formats and writes a diagnostic message when logging is enabled.</summary>
+    /// <param name="message">The composite format string.</param>
+    /// <param name="args">The values to format.</param>
     [Conditional("GENERATE_CODE_FOR_LOG")]
     private void LogPrint(string message, params object[] args)
     {

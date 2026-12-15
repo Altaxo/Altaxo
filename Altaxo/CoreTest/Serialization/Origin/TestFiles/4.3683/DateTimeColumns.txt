@@ -1,0 +1,16 @@
+Content of the Origin file
+
+The content consist of one Worksheet 'Book1' with no long name and no comment, which is located in the folder 'Folder1'. Inside of 'Book1' is a sheet 'Sheet1'.
+The sheet contains four columns named 'A', 'B', 'C', and 'D' with 32 rows.
+Column 'A' has SpreadColumnType: Y, column with: 6.7,  ValueType=Time,  ValueTypeSpecification= Time_HH_MM, and Comment="Zeit HH:mm".
+Column 'B' has SpreadColumnType: Y, column with: 13.5,  ValueType=Date,  ValueTypeSpecification= Date_MM_DD_YYYY_HH_MM, and Comment="Date MM/DD/YYYY HH:mm".
+Column 'C' has SpreadColumnType: Y, column with: 11.7,  ValueType=Month,  ValueTypeSpecification= Month_MMM, and Comment="Month".
+Column 'D' has SpreadColumnType: Y, column with: 18.7,  ValueType=Day,  ValueTypeSpecification=Day_DDD, and Comment="DayOfWeek\nMon".
+
+The sheet contains the following data (shown here in German culture):
+
+| A | B | C | D |
+| --- | --- | --- | --- |
+| 12:34 | 27.06.2031 14:19 | Mä | Fre |
+
+Neither LongName nor Unit is set for any of the columns. 

@@ -27,6 +27,7 @@ using System.Collections.Generic;
 using System.Text;
 using Altaxo.Collections;
 using Altaxo.Data;
+using Altaxo.Serialization.Origin.Opj;
 
 namespace Altaxo.Serialization.Origin
 {
@@ -38,7 +39,7 @@ namespace Altaxo.Serialization.Origin
     /// <summary>
     /// Gets the parser used by this wrapper.
     /// </summary>
-    public OriginAnyParser Parser { get; }
+    public OriginOpjParser Parser { get; }
 
     /// <summary>
     /// Gets the original file name.
@@ -51,7 +52,7 @@ namespace Altaxo.Serialization.Origin
     /// <param name="parser">The parser.</param>
     /// <param name="fileName">The file name, used only to track the origin of the OPJ project.</param>
     /// <exception cref="Markdig.Helpers.ThrowHelper.ArgumentNullException(System.String)">parser</exception>
-    public Origin2AltaxoWrapper(OriginAnyParser parser, string fileName)
+    public Origin2AltaxoWrapper(OriginOpjParser parser, string fileName)
     {
       Parser = parser ?? throw new ArgumentNullException(nameof(parser));
       FileName = fileName ?? string.Empty;
@@ -290,7 +291,7 @@ namespace Altaxo.Serialization.Origin
                     dtc[j] = DateTime.MinValue + TimeSpan.FromDays(v.AsDouble());
                     break;
                   default:
-                    dtc[j] = OriginAnyParser.DoubleToPosixTime(v.AsDouble());
+                    dtc[j] = OriginOpjParser.DoubleToPosixTime(v.AsDouble());
                     break;
                 }
               }

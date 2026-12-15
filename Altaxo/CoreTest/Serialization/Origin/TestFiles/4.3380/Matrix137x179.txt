@@ -1,0 +1,16 @@
+Content of the Origin file
+
+The content consist of one matrix book 'MBook1' and no worksheet books and no notes. 'Book1' has no Longname and no comment. Inside of 'MBook1' is a single sheet 'MSheet1'.
+
+The sheet holds a matrix of 137 columns and 179 rows with the coordinates X1=13, X2=21, Y1=17, Y2=37.
+
+The values of the matrix are counted in steps of ten, the value of the row r and the column c is 10*r + c:
+
+| Row \ Column | 0 | 1 | 2 | 3 |
+|  -           | - | - | - | - |
+| 0            | 0 | 1 | 2 | 3 |
+| 1            | 10 |   |   |   |
+| 2            | 20 |   |   |   |
+| 3            | 30 |   |   |   |
+
+The other values of the matrix are not set (empty).

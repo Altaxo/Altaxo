@@ -1,0 +1,22 @@
+Content of the Origin file
+
+The content consist of one worksheet book 'Book1' with a single sheet of ten columns 'A' to 'J', and of no matrix books. Every column holds its values in the rows 0 and 1, the data of the column spans the rows 0 to 2.
+
+The columns differ only in the data type of their values:
+
+| Column | Data type of the values | Value in row 0 | Value in row 1 |
+|  -     | -                       | -              | -              |
+| A      | text and numeric        | 'Text' (text)  | 1.5            |
+| B      | double                  | 1.5            | 10000          |
+| C      | single (float)          | 1.5            | 10000          |
+| D      | short                   | 1              | -1             |
+| E      | long                    | 1              | -1             |
+| F      | char                    | 1              | -1             |
+| G      | byte                    | 1              | 255            |
+| H      | unsigned short          | 1              | 65535          |
+| I      | unsigned long           | 1              | 4294967295     |
+| J      | complex                 | 1.5            | -1.5           |
+
+The column 'A' mixes a text value and a numeric value, all other columns hold numbers only.
+
+The complex column 'J' carries imaginary parts besides the real parts shown above: 0.5 in row 0 and 3.5 in row 1.

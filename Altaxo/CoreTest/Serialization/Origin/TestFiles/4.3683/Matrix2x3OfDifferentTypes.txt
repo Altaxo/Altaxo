@@ -1,0 +1,21 @@
+Content of the Origin file
+
+The content consist of nine matrix books and no worksheet books. The nine matrix books are named 'MDouble', 'MReal', 'MShort', 'MLong', 'MChar', 'MByte', 'MUShort', 'MULong' and 'MComplex'; any other name is rejected by the test.
+
+Every matrix book contains a single sheet named 'MSheet1'. Every sheet holds a matrix of three rows and two columns with the very same values:
+
+| Row \ Column | 0  | 1  |
+|  -           | -  | -  |
+| 0            | 11 | 12 |
+| 1            | 21 | 22 |
+| 2            | 31 | 32 |
+
+The nine matrix books differ only in the data type of their elements: double, real (single), short, long, char, byte, unsigned short and unsigned long.
+
+The matrix 'MComplex' holds complex numbers. Beside the real parts shown above it carries the imaginary parts 0.11, 0.12, 0.21, 0.22, 0.31 and 0.32, arranged in the same way as the real parts:
+
+| Row \ Column | 0    | 1    |
+|  -           | -    | -    |
+| 0            | 0.11 | 0.12 |
+| 1            | 0.21 | 0.22 |
+| 2            | 0.31 | 0.32 |

@@ -1,0 +1,18 @@
+Content of the Origin file
+
+The content consist of four worksheet books and of no matrix books. The four books hold the four sheets 'Numbers', 'Text', 'TextAndNumber' and 'Dates'. Every sheet contains six columns 'A' to 'F'; no long name, no unit and no comment is set for any column.
+
+The columns of every sheet form three X/Y groups: the columns 'A', 'C' and 'E' have the SpreadColumnType 'X', the columns 'B', 'D' and 'F' the SpreadColumnType 'Y'.
+
+The data of every column starts in row 0 and ends in row 2, only in the sheet 'TextAndNumber' it ends in row 3.
+
+The four sheets differ only in the kind and number of their cell values:
+
+| Sheet | Value in row 0 | Value in row 1 | Value in row 2 |
+|  -    | -              | -              | -              |
+| Numbers | 1.5 | 7.25 | - |
+| TextAndNumber | 1 or 4 | 2 or 5 | 3 or 6 |
+| Text | Hallo | Ola | - |
+| Dates | 01.01.2021 00:00 | 03.03.2033 09:09 | - |
+
+In the sheet 'TextAndNumber' the columns 'A', 'C' and 'E' hold the numbers 1, 2 and 3 in the rows 0, 1 and 2, while the columns 'B', 'D' and 'F' hold the numbers 4, 5 and 6.

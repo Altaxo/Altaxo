@@ -1,0 +1,20 @@
+Content of the Origin file
+
+The content consist of one worksheet book 'Book1' with a single sheet named 'Sheet1' and of no matrix books. The sheet contains twelve columns 'A' to 'L'; the test method examines the columns 'A' to 'H'. For every examined column the data spans the rows 0 to 2, and no long name and no unit is set. The comment of a column describes the kind of its content:
+
+| Column | Comment | Row 0 | Row 1 |
+|  -     | -       | -     | -     |
+| A      | T&N     | 1     | Text  |
+| B      | T&N     | 1     | 2     |
+| C      | T&N     | 1.25  | 1.75  |
+| D      | T&N     | 1     | Text  |
+| E      | T&N     | 1.25  | Text  |
+| F      | Text    | 1.25  | 1.75  |
+| G      | Time HH:MM | 20:35 | 11:13 |
+| H      | Date MM/DD/YYYY HH:MM | 27.04.2021 13:14 | 13.09.2001 01:24 |
+
+The comment 'T&N' marks a column that mixes text and numbers: the columns 'A', 'B', 'C', 'D' and 'E' hold the numbers and - where 'Text' is written above - the text 'Text'. The column 'F' holds text only, i.e. the strings '1.25' and '1.75' instead of the numbers 1.25 and 1.75.
+
+The column 'G' holds times of day, the column 'H' holds dates with a time.
+
+The columns 'I' to 'L' are not examined by the test method TestWksDifferentColumnTypes.

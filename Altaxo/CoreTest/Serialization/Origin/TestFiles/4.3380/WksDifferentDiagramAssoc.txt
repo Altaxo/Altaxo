@@ -1,0 +1,26 @@
+Content of the Origin file
+
+The content consist of four worksheet books and of no matrix books. The four books hold the four sheets 'Numbers', 'Text', 'TextAndNumber' and 'Dates'. Every sheet contains nine columns 'A' to 'I' whose data spans the rows 0 to 2; no long name and no unit is set for any column.
+
+The four sheets differ only in the kind of their cell values. Every column of a sheet holds the same two values:
+
+| Sheet | Value in row 0 | Value in row 1 |
+|  -    | -              | -              |
+| Numbers | 1 | 2.5 |
+| TextAndNumber | Hallo | 1.25 |
+| Text | Hallo | Ola |
+| Dates | 31.03.1999 07:30 | 05.05.2020 11:11 |
+
+In all four sheets the columns carry the same diagram association (SpreadColumnType) and the same comment:
+
+| Column | SpreadColumnType | Comment |
+|  -     | -                | -       |
+| A      | X                | X       |
+| B      | Y                | Y       |
+| C      | Z                | Z       |
+| D      | XErr             | xError  |
+| E      | YErr             | yError  |
+| F      | Label            | Label   |
+| G      | Ignore           | Ignore  |
+| H      | Group            | Group   |
+| I      | Subject          | Subject |

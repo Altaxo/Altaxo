@@ -28,6 +28,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Altaxo.Data;
+using Altaxo.Serialization.Origin.Opj;
 
 namespace Altaxo.Serialization.Origin
 {
@@ -69,7 +70,7 @@ namespace Altaxo.Serialization.Origin
       {
         using (var stream = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.Read))
         {
-          var version = OriginAnyParser.ReadFileVersion(stream);
+          var version = OriginOpjParser.ReadFileVersion(stream);
           if (version.IsOpjuFile == false && string.IsNullOrEmpty(version.Error) && version.FileVersion >= 300)
           {
             p += 0.5;
@@ -95,7 +96,7 @@ namespace Altaxo.Serialization.Origin
         Origin2AltaxoWrapper reader;
         using (var stream = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.Read))
         {
-          reader = new Origin2AltaxoWrapper(new OriginAnyParser(stream), fileName);
+          reader = new Origin2AltaxoWrapper(new OriginOpjParser(stream), fileName);
         }
         foreach (var entry in reader.EnumerateAllSpreadSheets(considerSpreadsheetsInExcelsToo: true))
         {
@@ -131,7 +132,7 @@ namespace Altaxo.Serialization.Origin
             Origin2AltaxoWrapper reader;
             using (var stream = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
-              reader = new Origin2AltaxoWrapper(new OriginAnyParser(stream), fileName);
+              reader = new Origin2AltaxoWrapper(new OriginOpjParser(stream), fileName);
             }
 
             // enumerate all spreadsheets and import them each separately in a table
@@ -314,19 +315,19 @@ namespace Altaxo.Serialization.Origin
             table.PropCols.Add(new Altaxo.Data.TextColumn(), "LongName");
           table.PropCols["LongName"][yColumnNumber] = originColumn.LongName;
         }
-        if (!string.IsNullOrEmpty(originColumn.Units))
+        if (!string.IsNullOrEmpty(originColumn.Unit))
         {
           // add also a property column named "FilePath" if not existing so far
           if (!table.PropCols.ContainsColumn("Unit"))
             table.PropCols.Add(new Altaxo.Data.TextColumn(), "Unit");
-          table.PropCols["Unit"][yColumnNumber] = originColumn.Units;
+          table.PropCols["Unit"][yColumnNumber] = originColumn.Unit;
         }
-        if (!string.IsNullOrEmpty(originColumn.Comments))
+        if (!string.IsNullOrEmpty(originColumn.Comment))
         {
           // add also a property column named "FilePath" if not existing so far
           if (!table.PropCols.ContainsColumn("Comments"))
             table.PropCols.Add(new Altaxo.Data.TextColumn(), "Comments");
-          table.PropCols["Comments"][yColumnNumber] = originColumn.Comments;
+          table.PropCols["Comments"][yColumnNumber] = originColumn.Comment;
         }
       }
     }

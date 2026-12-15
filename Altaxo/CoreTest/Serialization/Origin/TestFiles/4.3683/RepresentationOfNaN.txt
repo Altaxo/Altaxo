@@ -1,0 +1,21 @@
+Content of the Origin file
+
+The content consist of one worksheet book 'Book1' with a single sheet of nine columns and of no matrix books. The sheet demonstrates how an empty cell is represented in columns of different data types.
+
+For every column the data spans the rows 0 to 3, the row 0 holds the value 1 and the row 2 the value 3. No long name and no unit is set for any column. The comment of a column names the data type of that column, and the value of the middle row (row 1) is the empty cell:
+
+| Column | Comment | Value in row 1 |
+|  -     | -       | -              |
+| 1      | Double  | NaN            |
+| 2      | Single  | 0              |
+| 3      | Int16   | 0              |
+| 4      | Int32   | 0              |
+| 5      | SByte   | 0              |
+| 6      | Byte    | 0              |
+| 7      | UInt16  | 0              |
+| 8      | UInt32  | 0              |
+| 9      | Complex | NaN            |
+
+The empty cell is therefore read as NaN in the double column and in the complex column, while in all other columns it is read as 0.
+
+The complex column also carries imaginary parts; the imaginary parts of the rows 0 and 2 are 0.

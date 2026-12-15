@@ -1,0 +1,16 @@
+Content of the Origin file
+
+The content consist of one worksheet book 'Book1' with a single sheet of seven columns, and of no matrix books.
+
+The columns hold numeric values (ValueType 'numeric') with the value 987654321 in their first row; the data of the column spans the rows 0 to 1. The columns differ only in the numeric format (ValueTypeSpecification):
+
+| Column | ValueTypeSpecification |
+|  -     | -                      |
+| A      | Numeric_Decimal        |
+| B      | Numeric_Scientific     |
+| C      | Numeric_Engineering    |
+| D      | Numeric_DecimalWithMarks |
+| E      | Numeric_UserDefined    |
+| F      | Numeric_UserDefined    |
+
+The seventh column is not examined by the test method TestWksDifferentNumericFormattings. Note that the loop over the columns in the test method always inspects the first column, so the ValueType 'numeric' and the value 987654321 are only verified for the first column.

@@ -1,0 +1,26 @@
+Content of the Origin file
+
+The content consist of two worksheet books 'Book1' and 'Book2' and of no matrix books. Every book holds a single sheet with two columns, and the data of every column spans the rows 0 to 3.
+
+The sheet of 'Book1' contains numeric values:
+
+| Row | A | B |
+|  -  | - | - |
+| 0   | 1 | 4 |
+| 1   | 2 | 5 |
+| 2   | 3 | 6 |
+
+The first column has the long name 'Leitfähigkeit' and the unit 'S', the second column the long name 'Temperatur' and the unit '°C'; no comment is set for the two columns.
+
+The sheet of 'Book2' contains text values and - in the second column - one number:
+
+| Row | A    | B    |
+|  -  | -    | -    |
+| 0   | 1,1  | 4,4  |
+| 1   | 2,2  | 5.5  |
+| 2   | 3,3  | 6,6  |
+
+The values '1,1', '2,2' and '3,3' of the first column are text, and so are '4,4' and '6,6' of the second column; only 5.5 is a number.
+
+The first column of 'Book2' has the long name 'LN1', the unit 'Siemens' and the comment 'Kommentar1'.
+The second column of 'Book2' has the long name 'LN2', the unit '°C' and the comment 'Kommentar2'.

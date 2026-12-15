@@ -310,7 +310,10 @@
               <MenuItem id="WorksheetImportOrigin" label="Origin .OPJ files"
                             icon="Icons.16x16.NewDocumentIcon" description="Imports one or multiple Origin project files (.OPJ Format)."
                             class="Altaxo.Worksheet.Commands.ImportOrigin" />
-              <MenuItem id="WorksheetImportPrincetonSPE" label="Princeton Instruments .SPE files"
+                <MenuItem id="WorksheetImportOriginOpju" label="Origin .OPJU projects"
+                              icon="Icons.16x16.NewDocumentIcon" description="Imports a single Origin project (.OPJU Format)."
+                              class="Altaxo.Worksheet.Commands.ImportOriginOpju" />
+                <MenuItem id="WorksheetImportPrincetonSPE" label="Princeton Instruments .SPE files"
                             icon="Icons.16x16.NewDocumentIcon" description="Imports one or multiple .SPE files (Princeton Instruments)."
                             class="Altaxo.Worksheet.Commands.ImportPrincetonInstrumentsSPE" />
               <MenuItem id="WorksheetImportRamanCHADA" label="CHADA (Raman)"

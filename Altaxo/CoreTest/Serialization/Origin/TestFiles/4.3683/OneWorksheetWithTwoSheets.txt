@@ -1,0 +1,22 @@
+Content of the Origin file
+
+The content consist of one worksheet book 'Book1' with two sheets 'Sheet1' and 'Sheet2', and of no matrix books.
+
+The sheet 'Sheet1' contains two columns 'A' and 'B' whose data spans the rows 0 to 3:
+
+| Row | A | B |
+|  -  | - | - |
+| 0   | 1 | 4 |
+| 1   | 2 | 5 |
+| 2   | 3 | 6 |
+
+The sheet 'Sheet2' contains two columns 'A' and 'B' too. The data of these columns ends in row 7 and starts at or before row 4; the values are in the rows 4, 5 and 6, all rows of the data block before row 4 hold no value (they are read as NaN):
+
+| Row | A    | B    |
+|  -  | -    | -    |
+| 0..3 | (empty / NaN) | (empty / NaN) |
+| 4   | 7    | 10   |
+| 5   | 8    | 11   |
+| 6   | 9    | 12   |
+
+No long name, no unit and no comment is set for the four columns.
