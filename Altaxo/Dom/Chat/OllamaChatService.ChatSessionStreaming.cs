@@ -110,6 +110,7 @@ namespace Altaxo.Chat
             cancellationToken.ThrowIfCancellationRequested();
             var result = await InvokeToolAsync(toolCall, cancellationToken).ConfigureAwait(false);
             _conversation.Add(result);
+            ChatImageAttachment.AppendImageAttachment(_conversation, result, BuildImageUserMessage);
           }
         }
       }
@@ -141,7 +142,7 @@ namespace Altaxo.Chat
         var requestBody = new JsonObject
         {
           ["model"] = _options.Model,
-          ["messages"] = new JsonArray(_conversation.Select(item => item.DeepClone()).ToArray()),
+          ["messages"] = ChatConversationPruner.BuildRequestMessages(_conversation),
           ["stream"] = true,
           ["keep_alive"] = FormatOllamaDuration(_options.KeepAliveTime.AsValueIn(Units.Time.Second.Instance))
         };
@@ -263,7 +264,7 @@ namespace Altaxo.Chat
           {
             var arguments = JsonSerializer.Deserialize<Dictionary<string, object?>>(argumentsText) ?? new Dictionary<string, object?>();
             var result = await _mcpClient!.CallToolAsync(name, arguments, cancellationToken: cancellationToken).ConfigureAwait(false);
-            content = JsonSerializer.Serialize(result);
+            content = ChatConversationPruner.CapToolResult(JsonSerializer.Serialize(result));
           }
           catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
           {
@@ -277,6 +278,14 @@ namespace Altaxo.Chat
 
         return new JsonObject { ["role"] = "tool", ["name"] = name, ["content"] = content };
       }
+
+      private static JsonObject BuildImageUserMessage(string mediaType, string base64Image)
+        => new JsonObject
+        {
+          ["role"] = "user",
+          ["content"] = string.Empty,
+          ["images"] = new JsonArray(base64Image)
+        };
 
       private static string GetAssistantText(JsonElement message)
       {

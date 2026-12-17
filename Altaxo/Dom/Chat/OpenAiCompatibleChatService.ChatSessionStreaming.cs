@@ -125,6 +125,7 @@ namespace Altaxo.Chat
             cancellationToken.ThrowIfCancellationRequested();
             var result = await InvokeToolAsync(toolCall, cancellationToken).ConfigureAwait(false);
             _conversation.Add(result);
+            ChatImageAttachment.AppendImageAttachment(_conversation, result, BuildImageUserMessage);
           }
         }
       }
@@ -154,10 +155,7 @@ namespace Altaxo.Chat
       private async IAsyncEnumerable<string> GetAssistantTextChunksAsync(AssistantTurn assistantTurn, [EnumeratorCancellation] CancellationToken cancellationToken)
       {
         var requestBody = new JsonObject { ["model"] = _options.Model };
-        var messages = new JsonArray();
-        foreach (var item in _conversation)
-          messages.Add(item.DeepClone());
-        requestBody["messages"] = messages;
+        requestBody["messages"] = ChatConversationPruner.BuildRequestMessages(_conversation);
         requestBody["stream"] = true;
         if (_options.Temperature.HasValue && _options.Temperature.Value > 0)
           requestBody["temperature"] = _options.Temperature.Value;
@@ -326,7 +324,7 @@ namespace Altaxo.Chat
           {
             var arguments = JsonSerializer.Deserialize<Dictionary<string, object?>>(argumentsText) ?? new Dictionary<string, object?>();
             var result = await _mcpClient!.CallToolAsync(name, arguments, cancellationToken: cancellationToken).ConfigureAwait(false);
-            content = JsonSerializer.Serialize(result);
+            content = ChatConversationPruner.CapToolResult(JsonSerializer.Serialize(result));
           }
           catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
           {
@@ -346,6 +344,17 @@ namespace Altaxo.Chat
           ["content"] = content
         };
       }
+
+      private static JsonObject BuildImageUserMessage(string mediaType, string base64Image)
+        => new JsonObject
+        {
+          ["role"] = "user",
+          ["content"] = new JsonArray(new JsonObject
+          {
+            ["type"] = "image_url",
+            ["image_url"] = new JsonObject { ["url"] = $"data:{mediaType};base64,{base64Image}" }
+          })
+        };
 
       private static string GetAssistantText(JsonElement message)
       {

@@ -24,6 +24,7 @@
 
 using System.ComponentModel;
 using System.Text.Json;
+using Altaxo.Text;
 
 namespace Altaxo.Chat
 {
@@ -72,12 +73,20 @@ namespace Altaxo.Chat
     private string ReadMarkdownContentOfTextDocument(
       [Description("Name of the text document to read content from.")] string textdocumentName)
     {
+      (string content, int revisionNumber) GetContent(TextDocument doc)
+      {
+        return (doc.SourceText, doc.SourceTextRevision);
+      }
+
+
       if (Current.Project.TextDocumentCollection.TryGetValue(textdocumentName, out var document))
       {
+        var (content, revisionNumber) = Current.Dispatcher.InvokeIfRequired(GetContent, document);
+
         return JsonSerializer.Serialize(new
         {
-          MarkdownContent = document.SourceText,
-          RevisionNumber = document.SourceTextRevision,
+          MarkdownContent = content,
+          RevisionNumber = revisionNumber,
         });
       }
       else
@@ -91,9 +100,14 @@ namespace Altaxo.Chat
      [Description("Name of the text document to set markdown content for.")] string textdocumentName,
      [Description("The content of the text document to set (markdown syntax).")] string markdownContent)
     {
+      void SetContent(TextDocument doc, string content)
+      {
+        doc.SourceText = content;
+      }
+
       if (Current.Project.TextDocumentCollection.TryGetValue(textdocumentName, out var document))
       {
-        document.SourceText = markdownContent;
+        Current.Dispatcher.InvokeIfRequired(SetContent, document, markdownContent);
         return JsonSerializer.Serialize(new
         {
           Message = $"The markdown content of text document '{textdocumentName}' has been updated."

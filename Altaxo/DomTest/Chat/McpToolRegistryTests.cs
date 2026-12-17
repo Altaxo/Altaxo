@@ -128,12 +128,17 @@ namespace Altaxo.Chat
         new AltaxoDataCoreToolProvider(),
         new AltaxoGraphCoreToolProvider(),
         new AltaxoTextCoreToolProvider(),
+        new AltaxoFileSystemToolProvider(),
         new AltaxoScriptingToolProvider()
       };
 
       var registry = new McpToolRegistry(providers, EmptyServiceProvider.Instance);
 
       Assert.NotEmpty(registry.Tools);
+      Assert.Contains(registry.Tools, tool => tool.ProtocolTool.Name == "altaxo_filesystem_core_enumerate_file_system_entries");
+      Assert.Contains(registry.Tools, tool => tool.ProtocolTool.Name == "altaxo_filesystem_core_read_file");
+      var extensionsTool = Assert.Single(registry.Tools, tool => tool.ProtocolTool.Name == "altaxo_filesystem_core_get_supported_document_extensions");
+      Assert.True(extensionsTool.ProtocolTool.Annotations?.ReadOnlyHint);
       Assert.Contains(registry.Tools, tool => tool.ProtocolTool.Name == "altaxo_data_core_add_column_to_table");
       foreach (var tool in registry.Tools)
         Assert.True(McpToolNames.IsValidName(tool.ProtocolTool.Name), $"Tool name '{tool.ProtocolTool.Name}' is not accepted by Mcp clients.");
@@ -174,6 +179,10 @@ namespace Altaxo.Chat
         .Single(element => (string?)element.Attribute("name") == "/Altaxo/Chat/Configuration/PipeName");
 
       Assert.Equal("Altaxo.Chat", (string?)pipeNamePath.Element("String")?.Attribute("text"));
+      var toolsPath = manifest.Root.Elements("Path")
+        .Single(element => (string?)element.Attribute("name") == "/Altaxo/Chat/Tools");
+      Assert.Contains(toolsPath.Elements("Class"), element =>
+        (string?)element.Attribute("class") == "Altaxo.Chat.AltaxoFileSystemToolProvider");
     }
 
     [Fact]
@@ -182,7 +191,7 @@ namespace Altaxo.Chat
       var clientToServer = new Pipe();
       var serverToClient = new Pipe();
       var provider = new TestToolProvider("tests", "tests_echo");
-      var registry = new McpToolRegistry(new[] { provider }, EmptyServiceProvider.Instance);
+      var registry = new McpToolRegistry(new IMcpToolProvider[] { provider, new AltaxoFileSystemToolProvider() }, EmptyServiceProvider.Instance);
       var serverOptions = new McpServerOptions
       {
         ServerInfo = new Implementation { Name = "Altaxo test", Version = "1.0" },
@@ -216,6 +225,59 @@ namespace Altaxo.Chat
           cancellationToken: cancellation.Token);
 
         Assert.Contains("hello from Mcp", JsonSerializer.Serialize(result));
+
+        var extensionsResult = await client.CallToolAsync(
+          "altaxo_filesystem_core_get_supported_document_extensions",
+          new Dictionary<string, object?>(), cancellationToken: cancellation.Token);
+        Assert.NotEqual(true, extensionsResult.IsError);
+        Assert.Contains(".docx", JsonSerializer.Serialize(extensionsResult));
+        Assert.Contains(".xml", JsonSerializer.Serialize(extensionsResult));
+
+        var filePath = Path.Combine(Path.GetTempPath(), "AltaxoMcpTest-" + Guid.NewGuid().ToString("N") + ".txt");
+        try
+        {
+          await File.WriteAllTextAsync(filePath, "MCP file content", cancellation.Token);
+          var fileResult = await client.CallToolAsync(
+            "altaxo_filesystem_core_read_file",
+            new Dictionary<string, object?> { ["filePath"] = filePath },
+            cancellationToken: cancellation.Token);
+          Assert.NotEqual(true, fileResult.IsError);
+          Assert.Contains("MCP file content", JsonSerializer.Serialize(fileResult));
+
+          var firstChunk = await client.CallToolAsync(
+            "altaxo_filesystem_core_read_file",
+            new Dictionary<string, object?> { ["filePath"] = filePath, ["maxCharacters"] = 4 },
+            cancellationToken: cancellation.Token);
+          Assert.NotEqual(true, firstChunk.IsError);
+          using var firstChunkJson = JsonDocument.Parse(Assert.IsType<TextContentBlock>(Assert.Single(firstChunk.Content)).Text!);
+          Assert.Equal("MCP ", firstChunkJson.RootElement.GetProperty("Content").GetString());
+          var nextOffset = firstChunkJson.RootElement.GetProperty("NextOffset").GetInt32();
+          var version = firstChunkJson.RootElement.GetProperty("ContentVersion").GetString();
+          var secondChunk = await client.CallToolAsync(
+            "altaxo_filesystem_core_read_file",
+            new Dictionary<string, object?> { ["filePath"] = filePath, ["offset"] = nextOffset, ["contentVersion"] = version },
+            cancellationToken: cancellation.Token);
+          Assert.NotEqual(true, secondChunk.IsError);
+          using var secondChunkJson = JsonDocument.Parse(Assert.IsType<TextContentBlock>(Assert.Single(secondChunk.Content)).Text!);
+          Assert.Equal("file content", secondChunkJson.RootElement.GetProperty("Content").GetString());
+          Assert.Equal(JsonValueKind.Null, secondChunkJson.RootElement.GetProperty("NextOffset").ValueKind);
+
+          var invalidSize = await client.CallToolAsync(
+            "altaxo_filesystem_core_read_file",
+            new Dictionary<string, object?> { ["filePath"] = filePath, ["maxCharacters"] = 4097 },
+            cancellationToken: cancellation.Token);
+          Assert.True(invalidSize.IsError);
+
+          var errorResult = await client.CallToolAsync(
+            "altaxo_filesystem_core_read_file",
+            new Dictionary<string, object?> { ["filePath"] = filePath + ".bin" },
+            cancellationToken: cancellation.Token);
+          Assert.True(errorResult.IsError);
+        }
+        finally
+        {
+          File.Delete(filePath);
+        }
       }
       finally
       {

@@ -121,6 +121,7 @@
         <Class id="AltaxoDataCore" class="Altaxo.Chat.AltaxoDataCoreToolProvider" />
         <Class id="AltaxoGraphCore" class="Altaxo.Chat.AltaxoGraphCoreToolProvider" />
         <Class id="AltaxoTextCore" class="Altaxo.Chat.AltaxoTextCoreToolProvider" />
+        <Class id="AltaxoFileSystemCore" class="Altaxo.Chat.AltaxoFileSystemToolProvider" />
         <Class id="AltaxoScriptingCore" class="Altaxo.Chat.AltaxoScriptingToolProvider" />
     </Path>
 

@@ -118,17 +118,34 @@ namespace Altaxo.Gui.Chat
 
     private void EhInputPreviewKeyDown(object sender, KeyEventArgs e)
     {
-      if (e.Key == Key.V && (Keyboard.Modifiers & ModifierKeys.Control) != 0 && DataContext is ChatController chatController && Clipboard.ContainsImage())
+      if (e.Key == Key.V && (Keyboard.Modifiers & ModifierKeys.Control) != 0 && DataContext is ChatController chatController)
       {
-        if (Clipboard.GetImage() is BitmapSource bitmap)
+        if (Clipboard.ContainsImage())
         {
-          var encoder = new PngBitmapEncoder();
-          encoder.Frames.Add(BitmapFrame.Create(bitmap));
-          using var stream = new MemoryStream();
-          encoder.Save(stream);
-          chatController.AttachClipboardImage(stream.ToArray());
-          e.Handled = true;
-          return;
+          if (Clipboard.GetImage() is BitmapSource bitmap)
+          {
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(bitmap));
+            using var stream = new MemoryStream();
+            encoder.Save(stream);
+            chatController.AttachClipboardImage(stream.ToArray());
+            e.Handled = true;
+            return;
+          }
+        }
+
+        // Pasting files copied from the file explorer attaches them like the attach button does.
+        if (Clipboard.ContainsFileDropList())
+        {
+          var files = Clipboard.GetFileDropList();
+          if (files.Count > 0)
+          {
+            chatController.AttachFileFromPath(files[0]);
+            if (files.Count > 1)
+              Current.Gui.InfoMessageBox("Only the first file of the clipboard was attached.");
+            e.Handled = true;
+            return;
+          }
         }
       }
 

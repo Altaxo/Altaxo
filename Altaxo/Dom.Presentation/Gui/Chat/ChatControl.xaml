@@ -62,8 +62,8 @@
             </ItemsControl>
         </ScrollViewer>
         <DockPanel Grid.Row="1" LastChildFill="False">
-            <TextBlock Text="{Binding PendingImageName}" VerticalAlignment="Center" />
-            <Button Content="Remove image" Command="{Binding CmdRemoveImage}" Margin="8,0,0,0" DockPanel.Dock="Right" />
+            <TextBlock Text="{Binding PendingAttachmentName}" VerticalAlignment="Center" />
+            <Button Content="Remove attachment" Command="{Binding CmdRemoveAttachment}" Margin="8,0,0,0" DockPanel.Dock="Right" />
         </DockPanel>
         <TextBox Grid.Row="2"
              Margin="0,8,0,0"
@@ -81,10 +81,10 @@
             <Button Content="Cancel" Command="{Binding CmdCancel}" MinWidth="72" Margin="8,0,0,0" DockPanel.Dock="Right" 
               ToolTip="Cancels processing of the current chat message."
               />
-            <Button Content="Attach image" 
-              Command="{Binding CmdAttachImage}"
+            <Button Content="Attach file" 
+              Command="{Binding CmdAttachFile}"
               MinWidth="96"                     Margin="8,0,0,0"                     DockPanel.Dock="Right"
-              ToolTip="Attaches an image from the file system. For inserting an image from the clipboard, press CTRL-C."
+              ToolTip="Attaches an image or document from the file system. Images are sent as image content; documents are attached as extracted text. For inserting an image from the clipboard, press CTRL-C."
               />
             <Button Command="{Binding CmdShowSettings}"
               DockPanel.Dock="Right"
